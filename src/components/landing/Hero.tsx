@@ -3,7 +3,6 @@ import { ArrowRight, Sparkles } from "lucide-react";
 
 import {
   fadeUp,
-  fadeLeft,
   fadeRight,
   staggerContainer,
 } from "../../animations/variants";
