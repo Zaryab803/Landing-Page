@@ -12,7 +12,6 @@ import {
 
 import {
   fadeLeft,
-  fadeRight,
   fadeUp,
   staggerContainer,
 } from "../../animations/variants";
