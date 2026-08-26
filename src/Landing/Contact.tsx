@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import StrokeText from "../../@/components/StrokeText";
 import {
   ArrowRight,
   Mail,
@@ -10,7 +11,7 @@ import {
   fadeLeft,
   fadeRight,
   fadeUp,
-} from "../../animations/variants";
+} from "../animations/variants";
 
 function Contact() {
   return (
@@ -19,7 +20,7 @@ function Contact() {
       className="
         relative overflow-hidden
         bg-[var(--color-background)]
-        py-24 sm:py-32
+        py-16 sm:py-24
       "
     >
       {/* Background decoration */}
@@ -51,34 +52,56 @@ function Contact() {
               rounded-full
               border border-[var(--color-border)]
               bg-[var(--color-surface)]
-              px-4 py-2
-              text-sm font-semibold
+              px-4 py-1.5
+              text-xs sm:text-sm font-semibold
               text-[var(--color-primary)]
+              shadow-sm
             "
           >
             Let's Work Together
           </span>
 
-          <h2
-            className="
-              mt-6
-              text-4xl font-bold
-              tracking-[-0.03em]
-              text-[var(--color-text)]
-              sm:text-5xl
-            "
-          >
-            Have a Business Problem?
-            <br />
-            <span className="text-[var(--color-primary)]">
-              Let's Solve It.
+          <h2 className="mt-4 flex flex-col items-center">
+            <StrokeText
+              text="Have a Business Problem?"
+              strokeColor="#A78BFA"
+              fillColor="var(--color-text)"
+              strokeWidth={1.4}
+              drawDuration={1.6}
+              fillDelay={0.2}
+              stagger={0.05}
+              ease="power2.out"
+              trigger="scroll"
+              fillMode="wipe"
+              fontSize={100}
+              fontWeight={800}
+              letterSpacing={-3}
+              reverse={false}
+            />
+            <span className="-mt-2 sm:-mt-3">
+              <StrokeText
+                text="Let's Solve It."
+                strokeColor="#A78BFA"
+                fillColor="var(--color-primary)"
+                strokeWidth={1.4}
+                drawDuration={1.6}
+                fillDelay={0.2}
+                stagger={0.05}
+                ease="power2.out"
+                trigger="scroll"
+                fillMode="wipe"
+                fontSize={100}
+                fontWeight={800}
+                letterSpacing={-3}
+                reverse={false}
+              />
             </span>
           </h2>
 
           <p
             className="
-              mx-auto mt-6 max-w-2xl
-              text-lg leading-8
+              mx-auto mt-4 max-w-2xl
+              text-base sm:text-lg leading-relaxed
               text-[var(--color-text-secondary)]
             "
           >
@@ -91,10 +114,10 @@ function Contact() {
         {/* Main Contact Area */}
         <div
           className="
-            mt-16
+            mt-12 sm:mt-16
             grid
             gap-8
-            lg:grid-cols-[0.8fr_1.2fr]
+            lg:grid-cols-[0.85fr_1.15fr]
           "
         >
           {/* Left Information */}
@@ -466,6 +489,7 @@ function Contact() {
                 type="submit"
                 className="
                   group
+                  cursor-target
                   flex w-full
                   items-center
                   justify-center

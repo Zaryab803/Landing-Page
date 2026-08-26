@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import StrokeText from "../../@/components/StrokeText";
 import {
   BriefcaseBusiness,
   Building2,
@@ -17,7 +18,7 @@ import {
 import {
   fadeUp,
   staggerContainer,
-} from "../../animations/variants";
+} from "../animations/variants";
 
 const industries = [
   {
@@ -101,7 +102,7 @@ function Industries() {
       className="
         relative overflow-hidden
         bg-[var(--color-surface-secondary)]
-        py-24 sm:py-32
+        py-16 sm:py-24
       "
     >
       <div
@@ -131,33 +132,56 @@ function Industries() {
               rounded-full
               border border-[var(--color-border)]
               bg-[var(--color-surface)]
-              px-4 py-2
-              text-sm font-semibold
+              px-4 py-1.5
+              text-xs sm:text-sm font-semibold
               text-[var(--color-primary)]
+              shadow-sm
             "
           >
             Industries We Serve
           </span>
 
-          <h2
-            className="
-              mt-6
-              text-4xl font-bold
-              tracking-[-0.03em]
-              text-[var(--color-text)]
-              sm:text-5xl
-            "
-          >
-            Software That Understands
-            <span className="text-[var(--color-primary)]">
-              {" "}Your Industry.
+          <h2 className="mt-4 flex flex-col items-center">
+            <StrokeText
+              text="Software That Understands"
+              strokeColor="#A78BFA"
+              fillColor="var(--color-text)"
+              strokeWidth={1.4}
+              drawDuration={1.6}
+              fillDelay={0.2}
+              stagger={0.05}
+              ease="power2.out"
+              trigger="scroll"
+              fillMode="wipe"
+              fontSize={100}
+              fontWeight={800}
+              letterSpacing={-3}
+              reverse={false}
+            />
+            <span className="-mt-2 sm:-mt-3">
+              <StrokeText
+                text="Your Industry."
+                strokeColor="#A78BFA"
+                fillColor="var(--color-primary)"
+                strokeWidth={1.4}
+                drawDuration={1.6}
+                fillDelay={0.2}
+                stagger={0.05}
+                ease="power2.out"
+                trigger="scroll"
+                fillMode="wipe"
+                fontSize={100}
+                fontWeight={800}
+                letterSpacing={-3}
+                reverse={false}
+              />
             </span>
           </h2>
 
           <p
             className="
-              mx-auto mt-6 max-w-2xl
-              text-lg leading-8
+              mx-auto mt-4 max-w-2xl
+              text-base sm:text-lg leading-relaxed
               text-[var(--color-text-secondary)]
             "
           >
@@ -173,7 +197,7 @@ function Industries() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.08 }}
           className="
-            mt-16
+            mt-12 sm:mt-16
             grid gap-4
             sm:grid-cols-2
             lg:grid-cols-3
@@ -262,7 +286,7 @@ function Industries() {
           </p>
         </motion.div>
       </div>
-    </section>
+    </section >
   );
 }
 

@@ -23,6 +23,9 @@
   --color-primary-hover: #1d4ed8;
   --color-primary-text: #ffffff;
 
+  --color-nav-active-bg: #2563eb;
+  --color-nav-active-text: #ffffff;
+
   --color-border: #e2e8f0;
 
   --color-success: #16a34a;
@@ -44,6 +47,9 @@
   --color-primary: #3b82f6;
   --color-primary-hover: #60a5fa;
   --color-primary-text: #ffffff;
+
+  --color-nav-active-bg: #ffffff;
+  --color-nav-active-text: #0f172a;
 
   --color-border: #1e293b;
 

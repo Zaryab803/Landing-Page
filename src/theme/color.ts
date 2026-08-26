@@ -12,6 +12,9 @@ export const colors = {
     primaryHover: "#1D4ED8",
     primaryText: "#FFFFFF",
 
+    navActiveBg: "#6366F1",
+    navActiveText: "#FFFFFF",
+
     border: "#E2E8F0",
 
     success: "#16A34A",
@@ -31,6 +34,9 @@ export const colors = {
     primary: "#3B82F6",
     primaryHover: "#60A5FA",
     primaryText: "#FFFFFF",
+
+    navActiveBg: "#FFFFFF",
+    navActiveText: "#0F172A",
 
     border: "#1E293B",
 

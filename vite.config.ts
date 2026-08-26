@@ -1,8 +1,15 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
+import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [tailwindcss(),react()],
+  plugins: [tailwindcss(), react()],
+  resolve: {
+    alias: {
+      // Replace __dirname with import.meta.dirname here:
+      '@': path.resolve(import.meta.dirname, './src'),
+    },
+  },
 })

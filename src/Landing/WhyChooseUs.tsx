@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import StrokeText from "../../@/components/StrokeText";
 import {
   ArrowUpRight,
   Check,
@@ -9,12 +10,11 @@ import {
   TrendingUp,
   Users,
 } from "lucide-react";
+import ScrollStack, { ScrollStackItem } from "../../@/components/ScrollStack";
 
 import {
-  fadeLeft,
   fadeUp,
-  staggerContainer,
-} from "../../animations/variants";
+} from "../animations/variants";
 
 const reasons = [
   {
@@ -68,16 +68,16 @@ function WhyChooseUs() {
     <section
       id="why-devcore"
       className="
-        relative overflow-hidden
-        bg-[var(--color-surface-secondary)]
-        py-24 sm:py-32
+        relative
+        bg-[var(--color-background)]
+        py-16 sm:py-24
       "
     >
-      {/* Background glow */}
+      {/* Background decoration */}
       <div
         className="
           pointer-events-none
-          absolute bottom-[-150px] right-[-150px]
+          absolute left-[-160px] top-1/4
           h-[450px] w-[450px]
           rounded-full
           bg-[var(--color-primary)]
@@ -101,34 +101,56 @@ function WhyChooseUs() {
               rounded-full
               border border-[var(--color-border)]
               bg-[var(--color-surface)]
-              px-4 py-2
-              text-sm font-semibold
+              px-4 py-1.5
+              text-xs sm:text-sm font-semibold
               text-[var(--color-primary)]
+              shadow-sm
             "
           >
             Why DevCore
           </span>
 
-          <h2
-            className="
-              mt-6
-              text-4xl font-bold
-              tracking-[-0.03em]
-              text-[var(--color-text)]
-              sm:text-5xl
-            "
-          >
-            We Build Software.
-            <br />
-            <span className="text-[var(--color-primary)]">
-              We Solve Problems.
+          <h2 className="mt-4 flex flex-col items-center">
+            <StrokeText
+              text="We Build Software."
+              strokeColor="#A78BFA"
+              fillColor="var(--color-text)"
+              strokeWidth={1.4}
+              drawDuration={1.6}
+              fillDelay={0.2}
+              stagger={0.05}
+              ease="power2.out"
+              trigger="scroll"
+              fillMode="wipe"
+              fontSize={100}
+              fontWeight={800}
+              letterSpacing={-3}
+              reverse={false}
+            />
+            <span className="-mt-2 sm:-mt-3">
+              <StrokeText
+                text="We Solve Problems."
+                strokeColor="#A78BFA"
+                fillColor="var(--color-primary)"
+                strokeWidth={1.4}
+                drawDuration={1.6}
+                fillDelay={0.2}
+                stagger={0.05}
+                ease="power2.out"
+                trigger="scroll"
+                fillMode="wipe"
+                fontSize={100}
+                fontWeight={800}
+                letterSpacing={-3}
+                reverse={false}
+              />
             </span>
           </h2>
 
           <p
             className="
-              mx-auto mt-6 max-w-2xl
-              text-lg leading-8
+              mx-auto mt-4 max-w-2xl
+              text-base sm:text-lg leading-relaxed
               text-[var(--color-text-secondary)]
             "
           >
@@ -138,15 +160,9 @@ function WhyChooseUs() {
         </motion.div>
 
         {/* Main content */}
-        <div className="mt-16 grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-          {/* Left - visual */}
-          <motion.div
-            variants={fadeLeft}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="relative"
-          >
+        <div className="mt-12 sm:mt-16 grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+          {/* Left - visual (pins in place beside the scroll stack) */}
+          <div className="relative lg:sticky lg:top-28 self-start z-10 w-full">
             <div
               className="
                 relative overflow-hidden
@@ -236,9 +252,7 @@ function WhyChooseUs() {
                   text-[var(--color-primary-text)]
                 "
               >
-                <p className="text-sm opacity-80">
-                  The result
-                </p>
+                <p className="text-sm opacity-80">The result</p>
 
                 <p className="mt-2 text-2xl font-bold">
                   Software that works the way you work.
@@ -258,72 +272,82 @@ function WhyChooseUs() {
                 "
               />
             </div>
-          </motion.div>
+          </div>
 
-          {/* Right - reasons */}
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-          >
-            <div className="grid gap-5 sm:grid-cols-2">
-              {reasons.map((reason) => {
-                const Icon = reason.icon;
+          {/* Right - reasons, as a page-scroll-driven stack */}
+          <div className="relative w-full">
+            <ScrollStack
+              useWindowScroll
+              itemDistance={120}
+              itemStackDistance={20}
+              stackPosition="112px"
+              scaleEndPosition="60px"
+              baseScale={0.92}
+              itemScale={0.018}
+              rotationAmount={0}
+              blurAmount={0}
+            >
+            {reasons.map((reason, index) => {
+              const Icon = reason.icon;
+              // Vary the accent strength slightly per card so the stack
+              // reads with a bit of depth/rhythm rather than looking identical.
+              const accentOpacity = 0.9 - (index % 3) * 0.18;
 
-                return (
-                  <motion.div
-                    key={reason.title}
-                    variants={fadeUp}
-                    whileHover={{
-                      y: -4,
-                      transition: { duration: 0.2 },
-                    }}
+              return (
+                <ScrollStackItem
+                  key={reason.title}
+                  itemClassName="
+                    relative overflow-hidden
+                    min-h-[200px] p-7 pt-9 sm:p-8 sm:pt-10
+                    rounded-2xl
+                    border border-[var(--color-border)]
+                    bg-[var(--color-surface)]
+                    shadow-[0_20px_50px_-15px_rgba(0,0,0,0.45)]
+                    ring-1 ring-black/[0.04]
+                  "
+                >
+                  {/* Colored top edge — keeps cards readable against light
+                      backgrounds where surface/page colors are close */}
+                  <div
+                    className="absolute inset-x-0 top-0 h-2 bg-[var(--color-primary)]"
+                    style={{ opacity: accentOpacity }}
+                  />
+                  <div
                     className="
-                      rounded-2xl
-                      border border-[var(--color-border)]
-                      bg-[var(--color-surface)]
-                      p-6
-                      transition-shadow duration-300
-                      hover:shadow-lg
+                      flex h-11 w-11
+                      items-center justify-center
+                      rounded-xl
+                      bg-[var(--color-primary)]/10
+                      text-[var(--color-primary)]
                     "
                   >
-                    <div
-                      className="
-                        flex h-10 w-10
-                        items-center justify-center
-                        rounded-lg
-                        bg-[var(--color-primary)]/10
-                        text-[var(--color-primary)]
-                      "
-                    >
-                      <Icon size={20} />
-                    </div>
+                    <Icon size={22} />
+                  </div>
 
-                    <h3
-                      className="
-                        mt-5
-                        text-base font-semibold
-                        text-[var(--color-text)]
-                      "
-                    >
-                      {reason.title}
-                    </h3>
+                  <h3
+                    className="
+                      mt-5
+                      text-lg font-semibold
+                      text-[var(--color-text)]
+                    "
+                  >
+                    {reason.title}
+                  </h3>
 
-                    <p
-                      className="
-                        mt-2
-                        text-sm leading-6
-                        text-[var(--color-text-secondary)]
-                      "
-                    >
-                      {reason.description}
-                    </p>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.div>
+                  <p
+                    className="
+                      mt-2
+                      text-sm leading-6
+                      text-[var(--color-text-secondary)]
+                    "
+                  >
+                    {reason.description}
+                  </p>
+                </ScrollStackItem>
+              );
+            })}
+            </ScrollStack>
+          </div>
         </div>
 
         {/* Benefits */}
@@ -358,10 +382,7 @@ function WhyChooseUs() {
 
             <div className="space-y-3">
               {benefits.map((benefit) => (
-                <div
-                  key={benefit}
-                  className="flex items-center gap-3"
-                >
+                <div key={benefit} className="flex items-center gap-3">
                   <div
                     className="
                       flex h-5 w-5 shrink-0
@@ -394,7 +415,6 @@ function WhyChooseUs() {
             "
           >
             Let's discuss your business
-
             <ArrowUpRight
               size={16}
               className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

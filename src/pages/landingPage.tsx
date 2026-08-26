@@ -1,13 +1,13 @@
-import Navbar from "../components/landing/Navbar";
-import Hero from "../components/landing/Hero";
-import WhatWeDo from "../components/landing/WhatWeDo";
-import Industries from "../components/landing/Industries";
-import Services from "../components/landing/Services";
-import WhyChooseUs from "../components/landing/WhyChooseUs";
-import Process from "../components/landing/Process";
-import FAQ from "../components/landing/FAQ";
-import Contact from "../components/landing/Contact";
-import Footer from "../components/landing/Footer";
+import Navbar from "../Landing/Navbar";
+import Hero from "../Landing/Hero";
+import WhatWeDo from "../Landing/WhatWeDo";
+import Industries from "../Landing/Industries";
+import Services from "../Landing/Services";
+import WhyChooseUs from "../Landing/WhyChooseUs";
+import Process from "../Landing/Process";
+import FAQ from "../Landing/FAQ";
+import Contact from "../Landing/Contact";
+import Footer from "../Landing/Footer";
 function LandingPage() {
   return (
     <>

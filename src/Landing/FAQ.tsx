@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, HelpCircle } from "lucide-react";
-
-import { fadeUp, staggerContainer } from "../../animations/variants";
-
+import { fadeUp, staggerContainer } from "../animations/variants";
+import StrokeText from "../../@/components/StrokeText";
 const faqs = [
   {
     question: "What kind of software does DevCore build?",
@@ -65,7 +64,7 @@ function FAQ() {
       className="
         relative overflow-hidden
         bg-[var(--color-surface-secondary)]
-        py-24 sm:py-32
+        py-16 sm:py-24
       "
     >
       {/* Background decoration */}
@@ -108,35 +107,57 @@ function FAQ() {
               rounded-full
               border border-[var(--color-border)]
               bg-[var(--color-surface)]
-              px-4 py-2
-              text-sm font-semibold
+              px-4 py-1.5
+              text-xs sm:text-sm font-semibold
               text-[var(--color-primary)]
+              shadow-sm
             "
           >
-            <HelpCircle size={16} />
+            <HelpCircle size={15} />
 
             FAQ
           </span>
 
-          <h2
-            className="
-              mt-6
-              text-4xl font-bold
-              tracking-[-0.03em]
-              text-[var(--color-text)]
-              sm:text-5xl
-            "
-          >
-            Questions?
-            <span className="text-[var(--color-primary)]">
-              {" "}We've Got Answers.
+          <h2 className="mt-4 flex flex-col items-center">
+            <StrokeText
+              text="Questions?"
+              strokeColor="#A78BFA"
+              fillColor="var(--color-text)"
+              strokeWidth={1.4}
+              drawDuration={1.6}
+              fillDelay={0.2}
+              stagger={0.05}
+              ease="power2.out"
+              trigger="scroll"
+              fillMode="wipe"
+              fontSize={100}
+              fontWeight={800}
+              letterSpacing={-3}
+              reverse={false}
+            />
+            <span className="-mt-2 sm:-mt-3">
+              <StrokeText
+                text="We've Got Answers."
+                strokeColor="#A78BFA"
+                fillColor="var(--color-primary)"
+                strokeWidth={1.4}
+                drawDuration={1.6}
+                fillDelay={0.2}
+                stagger={0.05}
+                ease="power2.out"
+                trigger="scroll"
+                fillMode="wipe"
+                fontSize={100}
+                fontWeight={800}
+                letterSpacing={-3}
+                reverse={false}
+              />
             </span>
           </h2>
-
           <p
             className="
-              mx-auto mt-6 max-w-2xl
-              text-lg leading-8
+              mx-auto mt-4 max-w-2xl
+              text-base sm:text-lg leading-relaxed
               text-[var(--color-text-secondary)]
             "
           >
@@ -151,7 +172,7 @@ function FAQ() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="mt-14 space-y-4"
+          className="mt-12 sm:mt-16 space-y-4"
         >
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
@@ -172,6 +193,7 @@ function FAQ() {
                   onClick={() => toggleFAQ(index)}
                   aria-expanded={isOpen}
                   className="
+                  cursor-target
                     flex w-full
                     items-center justify-between
                     gap-6
